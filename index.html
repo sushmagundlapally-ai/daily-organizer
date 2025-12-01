@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Organizer ✨</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">✨ My Daily Organizer</h1>
+                <div class="date-display" id="dateDisplay"></div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="clearBtn" title="Clear all for today">🗑️</button>
+                <button class="btn-icon" id="saveBtn" title="Save">💾</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Work Section -->
+            <section class="section work-section">
+                <div class="section-header">
+                    <h2 class="section-title">💼 Work</h2>
+                    <span class="task-count" id="workCount">0 tasks</span>
+                </div>
+                <div class="task-input-group">
+                    <input type="text" class="task-input" id="workInput" placeholder="Add a work task...">
+                    <button class="btn-add" onclick="addTask('work')">+</button>
+                </div>
+                <ul class="task-list" id="workList"></ul>
+            </section>
+
+            <!-- Personal Section -->
+            <section class="section personal-section">
+                <div class="section-header">
+                    <h2 class="section-title">🏠 Personal</h2>
+                    <span class="task-count" id="personalCount">0 tasks</span>
+                </div>
+                <div class="task-input-group">
+                    <input type="text" class="task-input" id="personalInput" placeholder="Add a personal task...">
+                    <button class="btn-add" onclick="addTask('personal')">+</button>
+                </div>
+                <ul class="task-list" id="personalList"></ul>
+            </section>
+
+            <!-- Fitness Section -->
+            <section class="section fitness-section">
+                <div class="section-header">
+                    <h2 class="section-title">💪 Fitness</h2>
+                    <span class="task-count" id="fitnessCount">0 tasks</span>
+                </div>
+                <div class="task-input-group">
+                    <input type="text" class="task-input" id="fitnessInput" placeholder="Add a fitness goal...">
+                    <button class="btn-add" onclick="addTask('fitness')">+</button>
+                </div>
+                <ul class="task-list" id="fitnessList"></ul>
+            </section>
+
+            <!-- Reflections Section -->
+            <section class="section reflections-section">
+                <div class="section-header">
+                    <h2 class="section-title">🤔 Reflections</h2>
+                </div>
+                <textarea 
+                    class="reflection-textarea" 
+                    id="reflectionsText" 
+                    placeholder="What did I learn today? What could I improve?"
+                    rows="5"
+                ></textarea>
+            </section>
+
+            <!-- Affirmations Section -->
+            <section class="section affirmations-section">
+                <div class="section-header">
+                    <h2 class="section-title">🌟 Affirmations</h2>
+                </div>
+                <textarea 
+                    class="reflection-textarea" 
+                    id="affirmationsText" 
+                    placeholder="I am... I can... I will..."
+                    rows="5"
+                ></textarea>
+            </section>
+
+            <!-- Gratitude Section -->
+            <section class="section gratitude-section">
+                <div class="section-header">
+                    <h2 class="section-title">🙏 Gratitude</h2>
+                </div>
+                <textarea 
+                    class="reflection-textarea" 
+                    id="gratitudeText" 
+                    placeholder="I am grateful for..."
+                    rows="5"
+                ></textarea>
+            </section>
+        </div>
+
+        <!-- Stats Footer -->
+        <footer class="footer">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Tasks</span>
+                    <span class="stat-value" id="totalTasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-value" id="completedTasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Progress</span>
+                    <span class="stat-value" id="progressPercent">0%</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
