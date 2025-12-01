@@ -31,9 +31,17 @@ body {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 0 auto;
     padding: 20px;
+}
+
+/* Main Layout with Sidebar */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+    margin-bottom: 24px;
 }
 
 /* Header */
@@ -234,6 +242,28 @@ body {
     text-decoration: line-through;
 }
 
+.task-item.rolled-over {
+    border-left: 3px solid #f59e0b;
+    background: #fffbeb;
+}
+
+.task-item.rolled-over:hover {
+    background: #fef3c7;
+}
+
+.rolled-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #f59e0b;
+    background: #fef3c7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
 .task-checkbox {
     width: 20px;
     height: 20px;
@@ -344,6 +374,10 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
     .content {
         grid-template-columns: 1fr;
     }
@@ -364,6 +398,269 @@ body {
     }
 }
 
+/* Notes Sidebar */
+.notes-sidebar {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 200px);
+    position: sticky;
+    top: 20px;
+}
+
+.notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f59e0b;
+}
+
+.notes-header .section-title {
+    color: #f59e0b;
+    font-size: 20px;
+}
+
+.notes-count {
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: var(--bg-color);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+/* NLP Search Input */
+.notes-search-group {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.notes-search-input {
+    width: 100%;
+    padding: 12px 40px 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.notes-search-input:focus {
+    outline: none;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.btn-clear-search {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 16px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.notes-search-group.has-search .btn-clear-search {
+    opacity: 1;
+}
+
+.btn-clear-search:hover {
+    background: var(--bg-color);
+    color: var(--text-primary);
+}
+
+/* Add Note Input */
+.note-input-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.note-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.3s ease;
+    min-height: 60px;
+}
+
+.note-input:focus {
+    outline: none;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.btn-add-note {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-add-note:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Notes List */
+.notes-list-container {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0 -24px;
+    padding: 0 24px;
+}
+
+.notes-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.notes-empty p {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.notes-empty small {
+    font-size: 12px;
+}
+
+.notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Individual Note */
+.note-item {
+    background: var(--bg-color);
+    border-radius: 12px;
+    padding: 14px;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.note-item:hover {
+    background: #fef3c7;
+    border-left-color: #f59e0b;
+    transform: translateX(2px);
+}
+
+.note-item.highlighted {
+    background: #fef3c7;
+    border-left-color: #f59e0b;
+}
+
+.note-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.note-timestamp {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.note-relevancy {
+    font-size: 11px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.note-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    word-wrap: break-word;
+}
+
+.note-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.note-item:hover .note-actions {
+    opacity: 1;
+}
+
+.btn-note-delete {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-note-delete:hover {
+    background: #fee2e2;
+    transform: scale(1.1);
+}
+
+/* Search Results Info */
+.notes-search-info {
+    padding: 8px 12px;
+    background: #fef3c7;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #78350f;
+    text-align: center;
+}
+
+/* Scrollbar for Notes */
+.notes-list-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notes-list-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.notes-list-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.notes-list-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
 /* Scrollbar Styling */
 ::-webkit-scrollbar {
     width: 8px;
@@ -380,5 +677,226 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
+}
+
+/* ==================== DEADLINES SECTION ==================== */
+.deadlines-section {
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 24px;
+}
+
+.deadlines-section .section-header {
+    border-bottom-color: #ef4444;
+}
+
+.deadlines-section .section-title {
+    color: #ef4444;
+}
+
+.deadlines-count {
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: var(--bg-color);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.deadline-input-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.deadline-input {
+    flex: 2;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.deadline-input:focus {
+    outline: none;
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.deadline-date {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.deadline-date:focus {
+    outline: none;
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.btn-add-deadline {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-add-deadline:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.deadlines-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.deadlines-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.deadlines-empty p {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.deadlines-empty small {
+    font-size: 12px;
+}
+
+/* Deadline Card */
+.deadline-card {
+    background: var(--bg-color);
+    border-radius: 12px;
+    padding: 16px;
+    border-left: 4px solid #ef4444;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.deadline-card:hover {
+    background: #fef2f2;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.deadline-card.urgent {
+    border-left-color: #dc2626;
+    background: #fef2f2;
+}
+
+.deadline-card.soon {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.deadline-card.future {
+    border-left-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.deadline-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.deadline-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.btn-deadline-delete {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 2px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    opacity: 0;
+}
+
+.deadline-card:hover .btn-deadline-delete {
+    opacity: 1;
+}
+
+.btn-deadline-delete:hover {
+    background: #fee2e2;
+    transform: scale(1.1);
+}
+
+.deadline-date-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.deadline-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.deadline-badge.today {
+    background: #dc2626;
+    color: white;
+}
+
+.deadline-badge.tomorrow {
+    background: #f59e0b;
+    color: white;
+}
+
+.deadline-badge.this-week {
+    background: #3b82f6;
+    color: white;
+}
+
+.deadline-badge.future {
+    background: #64748b;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .deadline-input-row {
+        flex-direction: column;
+    }
+    
+    .deadlines-list {
+        grid-template-columns: 1fr;
+    }
 }
 

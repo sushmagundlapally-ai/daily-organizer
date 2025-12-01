@@ -23,7 +23,9 @@
             </div>
         </header>
 
-        <div class="content">
+        <div class="main-layout">
+            <!-- Main Content Area -->
+            <div class="content">
             <!-- Work Section -->
             <section class="section work-section">
                 <div class="section-header">
@@ -101,7 +103,77 @@
                     rows="5"
                 ></textarea>
             </section>
+            </div>
+
+            <!-- Notes Sidebar -->
+            <aside class="notes-sidebar">
+                <div class="notes-header">
+                    <h2 class="section-title">📝 Quick Notes</h2>
+                    <span class="notes-count" id="notesCount">0 notes</span>
+                </div>
+
+                <!-- NLP Search -->
+                <div class="notes-search-group">
+                    <input 
+                        type="text" 
+                        class="notes-search-input" 
+                        id="notesSearchInput" 
+                        placeholder="🔍 Search notes by meaning..."
+                    >
+                    <button class="btn-clear-search" id="clearSearchBtn" title="Clear search">✕</button>
+                </div>
+
+                <!-- Add Note -->
+                <div class="note-input-group">
+                    <textarea 
+                        class="note-input" 
+                        id="noteInput" 
+                        placeholder="Quick note from meeting, idea, or thought..."
+                        rows="3"
+                    ></textarea>
+                    <button class="btn-add-note" onclick="addNote()">Add Note</button>
+                </div>
+
+                <!-- Notes List -->
+                <div class="notes-list-container" id="notesListContainer">
+                    <div class="notes-empty" id="notesEmpty">
+                        <p>💡 No notes yet</p>
+                        <small>Add quick notes from meetings and throughout your day</small>
+                    </div>
+                    <div class="notes-list" id="notesList"></div>
+                </div>
+            </aside>
         </div>
+
+        <!-- Upcoming Deadlines Section -->
+        <section class="deadlines-section">
+            <div class="section-header">
+                <h2 class="section-title">⏰ Upcoming Deadlines & Reminders</h2>
+                <span class="deadlines-count" id="deadlinesCount">0 items</span>
+            </div>
+            
+            <div class="deadline-input-row">
+                <input 
+                    type="text" 
+                    class="deadline-input" 
+                    id="deadlineInput" 
+                    placeholder="What do you need to remember?"
+                >
+                <input 
+                    type="date" 
+                    class="deadline-date" 
+                    id="deadlineDate"
+                >
+                <button class="btn-add-deadline" onclick="addDeadline()">+ Add</button>
+            </div>
+
+            <div class="deadlines-list" id="deadlinesList">
+                <div class="deadlines-empty" id="deadlinesEmpty">
+                    <p>📅 No upcoming deadlines</p>
+                    <small>Add important dates and reminders for this week</small>
+                </div>
+            </div>
+        </section>
 
         <!-- Stats Footer -->
         <footer class="footer">
@@ -117,6 +189,14 @@
                 <div class="stat-item">
                     <span class="stat-label">Progress</span>
                     <span class="stat-value" id="progressPercent">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Notes Today</span>
+                    <span class="stat-value" id="notesStatCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">This Week</span>
+                    <span class="stat-value" id="deadlinesThisWeek">0</span>
                 </div>
             </div>
         </footer>
